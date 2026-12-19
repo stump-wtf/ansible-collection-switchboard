@@ -80,6 +80,17 @@ class TestExisting:
         assert res['exit']['changed'] is True
         client.edit_endpoint.assert_called_once_with('review-qwen-abc123', 3600)
 
+    def test_a_preset_is_taken_as_already_granted(self, monkeypatch):
+        mod, res = helpers.make_module({'name': 'review-qwen', 'queue': 'review-small', 'state': 'present',
+                                        'verbs': ['todo'], 'replay_targets': None, 'default_lease_ttl_seconds': None})
+        client = helpers.install_module(monkeypatch, endpoint, mod)
+        client.list_endpoints.return_value = [ACTIVE_ENDPOINT]
+
+        helpers.run(endpoint)
+
+        assert res['exit']['changed'] is False, 'a preset is never among the listed verbs'
+        client.widen_endpoint_scope.assert_not_called()
+
     def test_widens_in_a_missing_queue_and_verb(self, monkeypatch):
         mod, res = helpers.make_module({'name': 'review-qwen', 'queue': 'review-large', 'state': 'present',
                                         'verbs': ['claim', 'release'], 'replay_targets': None,

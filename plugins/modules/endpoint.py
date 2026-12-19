@@ -44,6 +44,8 @@ options:
             - The MCP verbs to grant.
             - Verb names or the presets C(todo), C(webhook-admin) and C(all). Absent vends the
               default grant, the todo verbs and the endpoint's own lease verbs.
+            - On an existing endpoint a verb not yet granted is widened in. A preset counts as
+              granted: the server stores the verbs it expands to.
         type: list
         elements: str
     replay_targets:
@@ -150,6 +152,9 @@ from ansible_collections.tvdinner.switchboard.plugins.module_utils.common import
 from ansible_collections.tvdinner.switchboard.plugins.module_utils.client import SwitchboardError
 
 
+VERB_PRESETS = ('todo', 'webhook-admin', 'all')
+
+
 def find_by_name(client, name):
     found = None
     for endpoint in client.list_endpoints():
@@ -188,7 +193,10 @@ def reconcile(module, client, endpoint):
         additions['add_webhook_queues'] = [queue]
     verbs = module.params['verbs']
     if verbs:
-        missing = [verb for verb in verbs if verb not in (endpoint.get('verbs') or [])]
+        # A preset is expanded server-side into the verbs the endpoint lists,
+        # so its name is never among them and is taken as already granted.
+        missing = [verb for verb in verbs
+                   if verb not in VERB_PRESETS and verb not in (endpoint.get('verbs') or [])]
         if missing:
             additions['add_scope_verbs'] = missing
     if additions:
