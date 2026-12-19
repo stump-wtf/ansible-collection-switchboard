@@ -4,8 +4,6 @@ Ansible modules for [Switchboard](https://github.com/stump-wtf/switchboard), the
 queue for agents. Vend an agent's MCP endpoint, declare a webhook's routing rules and delivery
 routes, push a todo by hand, and pause or resume a queue, all idempotently and in check mode.
 
-HTTP handling comes from `tvdinner.core`'s shared REST client.
-
 ## Modules
 
 | Module | What it manages |
@@ -21,14 +19,11 @@ HTTP handling comes from `tvdinner.core`'s shared REST client.
 
 ## Install
 
-`tvdinner.core` is a dependency and neither collection is on Galaxy yet, so install both from
-git in a `requirements.yml`:
+The collection is not on Galaxy yet, so install it from git in a `requirements.yml`. It depends
+on no other collection.
 
 ```yaml
 collections:
-  - name: https://github.com/tvdinner/ansible-collection-core.git
-    type: git
-    version: main
   - name: https://github.com/stump-wtf/ansible-collection-switchboard.git
     type: git
     version: main
@@ -104,7 +99,6 @@ targets first; a rule may only name an endpoint the webhook already routes to.
 ## Development
 
 ```sh
-git clone https://github.com/tvdinner/ansible-collection-core.git ../tvdinner-core
 make check   # lint + test
 ```
 

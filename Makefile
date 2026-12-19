@@ -5,18 +5,16 @@
 # push todos, and pause or resume queues.
 #
 # Uniform entry point (repo convention): CI runs exactly these targets.
-# The repo is symlinked into a collection tree; tvdinner.core is cloned
-# next to it (CORE_PATH overridable) so imports resolve in both directions.
+# The repo is symlinked into a collection tree so plugins import under the
+# ansible_collections.tvdinner.switchboard namespace.
 
 PYTHON ?= python3
-CORE_PATH ?= ../tvdinner-core
 
 .PHONY: test lint check clean build-tree
 
 build-tree:
 	@mkdir -p build/ansible_collections/tvdinner
 	@ln -sfn ../../.. build/ansible_collections/tvdinner/switchboard
-	@ln -sfn $(abspath $(CORE_PATH)) build/ansible_collections/tvdinner/core
 
 test: build-tree
 	PYTHONPATH=build $(PYTHON) -m pytest tests/ -v

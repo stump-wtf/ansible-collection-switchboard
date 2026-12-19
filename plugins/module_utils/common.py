@@ -5,7 +5,7 @@
 from __future__ import absolute_import, division, print_function
 __metaclass__ = type
 
-from ansible_collections.tvdinner.core.plugins.module_utils.common import (  # noqa: F401
+from ansible_collections.tvdinner.switchboard.plugins.module_utils.rest import (  # noqa: F401
     calculate_diff,
     client_from_module,
     connection_argument_spec,

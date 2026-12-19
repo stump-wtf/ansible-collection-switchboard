@@ -5,14 +5,14 @@
 from __future__ import absolute_import, division, print_function
 __metaclass__ = type
 
-from ansible_collections.tvdinner.core.plugins.module_utils.client import (
+from ansible_collections.tvdinner.switchboard.plugins.module_utils.rest import (
     AUTH_BEARER,
     RESTClient,
 )
-from ansible_collections.tvdinner.core.plugins.module_utils.client import (
+from ansible_collections.tvdinner.switchboard.plugins.module_utils.rest import (
     TVDinnerError as SwitchboardError,
 )
-from ansible_collections.tvdinner.core.plugins.module_utils.client import (
+from ansible_collections.tvdinner.switchboard.plugins.module_utils.rest import (
     TVDinnerNotFoundError as SwitchboardNotFoundError,
 )
 
@@ -25,7 +25,7 @@ __all__ = [
 
 
 class SwitchboardClient(RESTClient):
-    """Switchboard operator API client built on the shared tvdinner.core RESTClient.
+    """Switchboard operator API client built on the REST client tvdinner.core ships.
 
     Auth, JSON handling, timeouts, TLS verification and error mapping are
     inherited; this class only carries the operator API's routes. Every route

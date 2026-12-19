@@ -19,11 +19,9 @@ documentation: https://github.com/stump-wtf/ansible-collection-switchboard#readm
 homepage: https://github.com/tvdinner
 issues: https://github.com/stump-wtf/ansible-collection-switchboard/issues
 description: Manage Switchboard endpoints, webhook routing rules, routes and queues.
-dependencies:
-  tvdinner.core: '>=1.0.0'
+dependencies: {}
 build_ignore:
   - build
-  - ci-core
   - tests
   - .gitea
   - .gitignore

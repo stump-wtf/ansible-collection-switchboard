@@ -17,25 +17,21 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Clone tvdinner.core for shared imports
-        run: git clone --depth 1 https://github.com/tvdinner/ansible-collection-core.git ci-core
       - name: Install tooling (venv, system pip is externally managed)
         run: |
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install --quiet --disable-pip-version-check yamllint flake8
-      - run: PATH=/tmp/venv/bin:$PATH make lint CORE_PATH=ci-core
+      - run: PATH=/tmp/venv/bin:$PATH make lint
 
   test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Clone tvdinner.core for shared imports
-        run: git clone --depth 1 https://github.com/tvdinner/ansible-collection-core.git ci-core
       - name: Install tooling (venv, system pip is externally managed)
         run: |
           python3 -m venv /tmp/venv
           /tmp/venv/bin/pip install --quiet --disable-pip-version-check ansible-core pytest
-      - run: PATH=/tmp/venv/bin:$PATH make test CORE_PATH=ci-core
+      - run: PATH=/tmp/venv/bin:$PATH make test
 
   gitleaks:
     runs-on: ubuntu-latest
