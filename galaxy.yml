@@ -1,0 +1,31 @@
+namespace: tvdinner
+name: switchboard
+version: 1.0.0
+readme: README.md
+authors:
+  - Joe Stump (@joestump)
+license:
+  - MIT
+tags:
+  - ansible
+  - collection
+  - switchboard
+  - webhooks
+  - queue
+  - agents
+  - mcp
+repository: https://github.com/stump-wtf/ansible-collection-switchboard
+documentation: https://github.com/stump-wtf/ansible-collection-switchboard#readme
+homepage: https://github.com/tvdinner
+issues: https://github.com/stump-wtf/ansible-collection-switchboard/issues
+description: Manage Switchboard endpoints, webhook routing rules, routes and queues.
+dependencies:
+  tvdinner.core: '>=1.0.0'
+build_ignore:
+  - build
+  - ci-core
+  - tests
+  - .gitea
+  - .gitignore
+  - .yamllint
+  - Makefile
