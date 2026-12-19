@@ -5,6 +5,8 @@
 from __future__ import absolute_import, division, print_function
 __metaclass__ = type
 
+import json
+
 from ansible_collections.tvdinner.switchboard.plugins.module_utils.rest import (  # noqa: F401
     calculate_diff,
     client_from_module,
@@ -26,6 +28,18 @@ def switchboard_argument_spec():
 def get_client_from_module(module):
     """Create a SwitchboardClient from module params."""
     return client_from_module(module, SwitchboardClient, 'api_url', 'access_token')
+
+
+def json_value(value):
+    """Return an C(type=json) parameter as the JSON value it holds.
+
+    Ansible hands a C(json) parameter to a module as the text of the JSON, and
+    the client encodes what it is given. Sent as is, a payload arrives as a
+    string where the server expects the object, and every rule faults.
+    """
+    if isinstance(value, str):
+        return json.loads(value)
+    return value
 
 
 def normalize_rule(rule):

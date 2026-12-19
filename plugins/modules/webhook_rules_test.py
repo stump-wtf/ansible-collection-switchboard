@@ -107,6 +107,7 @@ from ansible.module_utils.basic import AnsibleModule
 
 from ansible_collections.tvdinner.switchboard.plugins.module_utils.common import (
     get_client_from_module,
+    json_value,
     switchboard_argument_spec,
 )
 from ansible_collections.tvdinner.switchboard.plugins.module_utils.client import SwitchboardError
@@ -144,6 +145,9 @@ def run_module():
         for key in ('payload', 'headers', 'event_id', 'rules', 'default_action', 'params'):
             if module.params.get(key) is not None:
                 body[key] = module.params[key]
+        for key in ('payload', 'rules'):
+            if key in body:
+                body[key] = json_value(body[key])
         outcome = client.test_webhook_rules(webhook_id, body)
         for key in ('decision', 'trace', 'work_order', 'once_key'):
             if outcome.get(key) is not None:

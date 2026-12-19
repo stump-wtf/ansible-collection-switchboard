@@ -87,6 +87,7 @@ from ansible.module_utils.basic import AnsibleModule
 
 from ansible_collections.tvdinner.switchboard.plugins.module_utils.common import (
     get_client_from_module,
+    json_value,
     switchboard_argument_spec,
 )
 from ansible_collections.tvdinner.switchboard.plugins.module_utils.client import SwitchboardError
@@ -128,7 +129,7 @@ def run_module():
         if module.params['queue'] is not None:
             body['queue'] = module.params['queue']
         if module.params['payload'] is not None:
-            body['payload'] = module.params['payload']
+            body['payload'] = json_value(module.params['payload'])
         if module.params['key'] is not None:
             body['key'] = module.params['key']
         outcome = client.push_todo(endpoint['slug'], body)

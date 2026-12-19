@@ -102,8 +102,8 @@ class TestWebhookRulesTest:
         assert res['exit']['changed'] is False
 
     def test_sends_candidates_and_omits_unset_keys(self, monkeypatch):
-        mod, res = helpers.make_module({'webhook_id': 'w1', 'payload': {'a': 1}, 'event_id': None,
-                                        'rules': [{'expr': 'true', 'action': {'drop': True}}],
+        mod, res = helpers.make_module({'webhook_id': 'w1', 'payload': '{"a": 1}', 'event_id': None,
+                                        'rules': '[{"expr": "true", "action": {"drop": true}}]',
                                         'default_action': None, 'headers': None, 'params': None})
         client = helpers.install_module(monkeypatch, webhook_rules_test, mod)
         client.get_webhook.return_value = WEBHOOK
@@ -118,7 +118,7 @@ class TestWebhookRulesTest:
 class TestTodoPush:
     def test_pushes_and_reports_created(self, monkeypatch):
         mod, res = helpers.make_module({'endpoint': 'review-qwen-abc123', 'title': 'look', 'queue': None,
-                                        'kind': 'operator', 'payload': {'pr': 7}, 'key': 'pr-7'})
+                                        'kind': 'operator', 'payload': '{"pr": 7}', 'key': 'pr-7'})
         client = helpers.install_module(monkeypatch, todo_push, mod)
         client.find_endpoint.return_value = ACTIVE_ENDPOINT
         client.push_todo.return_value = {'id': 1, 'queue': 'review-small', 'state': 'pending', 'created': True}
@@ -141,6 +141,7 @@ class TestTodoPush:
 
         client.push_todo.assert_called_once_with(
             'review-qwen-abc123', {'title': 'look', 'queue': 'review-small', 'kind': 'review', 'key': 'pr-7'})
+        # A json parameter arrives as text and is decoded before it is sent.
         assert res['exit']['changed'] is False
 
     def test_check_mode_pushes_nothing(self, monkeypatch):
